@@ -22,6 +22,11 @@ const VALID_STATUSES = ['Not Started', 'In Progress', 'Completed'];
 // (needed so we can read req.body in POST/PUT requests).
 app.use(express.json());
 
+// Serve the frontend (public/index.html and any other static assets).
+// Because the frontend is served from this same Express app, its fetch
+// calls to "/api/courses" are same-origin - no CORS setup needed.
+app.use(express.static(path.join(__dirname, 'public')));
+
 // ------------------------------------------------------------
 // File helpers
 // ------------------------------------------------------------
@@ -148,8 +153,9 @@ function validateCourseUpdate(body) {
 // Routes
 // ------------------------------------------------------------
 
-// Friendly welcome route so visiting "/" shows something useful.
-app.get('/', (req, res) => {
+// "/" is now served by express.static above (public/index.html).
+// This route documents the available API endpoints as JSON.
+app.get('/api', (req, res) => {
   res.json({
     message: 'Welcome to CodeCraftHub!',
     endpoints: {
