@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "JavaScript Fundamentals",
+    "description": "Learn variables, functions, loops, and core JavaScript syntax.",
+    "targetCompletionDate": "2026-08-01",
+    "status": "In Progress"
+  },
+  {
+    "id": 2,
+    "name": "Node.js & Express Basics",
+    "description": "Build REST APIs using Node.js and the Express framework.",
+    "targetCompletionDate": "2026-09-15",
+    "status": "Not Started"
+  }
+]
